@@ -1,4 +1,4 @@
-name: Second CI
+name: DATA CI
 
 on:
   push:
