@@ -1,0 +1,50 @@
+name: GitHub Context Demo
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  APP_ENV: development
+
+jobs:
+  context-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print GitHub Context
+        run: |
+          echo "========== GitHub Context =========="
+          echo "Repository      : ${{ github.repository }}"
+          echo "Repository Owner: ${{ github.repository_owner }}"
+          echo "Workflow        : ${{ github.workflow }}"
+          echo "Job             : ${{ github.job }}"
+          echo "Actor           : ${{ github.actor }}"
+          echo "Triggering User : ${{ github.triggering_actor }}"
+          echo "Event           : ${{ github.event_name }}"
+          echo "Branch          : ${{ github.ref }}"
+          echo "Branch Name     : ${{ github.ref_name }}"
+          echo "Commit SHA      : ${{ github.sha }}"
+          echo "Run ID          : ${{ github.run_id }}"
+          echo "Run Number      : ${{ github.run_number }}"
+          echo "Workspace       : ${{ github.workspace }}"
+
+      - name: Print Runner Context
+        run: |
+          echo "========== Runner Context =========="
+          echo "Runner OS       : ${{ runner.os }}"
+          echo "Runner Arch     : ${{ runner.arch }}"
+          echo "Runner Temp     : ${{ runner.temp }}"
+          echo "Runner Tool Cache: ${{ runner.tool_cache }}"
+
+      - name: Print Environment Variables
+        run: |
+          echo "========== Environment =========="
+          echo "APP_ENV         : ${{ env.APP_ENV }}"
+
+      - name: Print Secrets (Example)
+        run: |
+          echo "Secret exists? ${{ secrets.MY_SECRET != '' }}"
