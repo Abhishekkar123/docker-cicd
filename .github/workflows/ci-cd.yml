@@ -18,6 +18,20 @@ jobs:
               env:
                 APP_ENV: dev
               run: echo "Environment $APP_ENV"
+
+
+            - name: Demo File
+              run: |
+                echo "Hello from CI Pipelines" > demo.txt
+                echo "file created Successfully"
+              
+              
+
+            - name: Upload Artifact Demo
+              uses: actions/upload-artifact@v7
+              with:
+                name: built artifact
+                path: . 
             
 
 
