@@ -49,3 +49,27 @@ jobs:
           tags: |
                ${{ secrets.DOCKER_USERNAME }}/nodejs-project:latest
 
+
+
+deploy-k8s:
+runs-on: self-hosted
+needs: docker-build-push
+
+steps:
+  - name: Checkout Code
+    uses: actions/checkout@v4
+
+  - name: Pull Latest Image
+    run: docker pull abhi1598/nodejs:latest
+
+  - name: Apply Kubernetes Manifests
+    run: kubectl apply -f k8s/app-hello
+
+  - name: Restart Deployment
+    run: kubectl rollout restart deployment/app1-hello
+
+  - name: Verify Pods
+    run: kubectl get pods
+
+  - name: Verify Service
+    run: kubectl get svc

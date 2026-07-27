@@ -23,6 +23,9 @@ spec:
       containers:
         - name: app1-hello
           image: abhi1598/nodejs:latest
+          
+          
+          imagePullPolicy: Always
           # env:
           #   - name: ENV_VALUE
           #     value: "Hello om app.yaml file"
